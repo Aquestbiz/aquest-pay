@@ -136,7 +136,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.getElementById('menuButton').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
-document.getElementById('profileButton').addEventListener('click',signOut);
+document.getElementById('profileButton').addEventListener('click',()=>navigate('settings'));
 document.addEventListener('submit',e=>{
   if(e.target.id==='loginForm'){e.preventDefault();handleLogin(e.target);}
   if(e.target.id==='registerForm'){e.preventDefault();handleRegister(e.target);}
