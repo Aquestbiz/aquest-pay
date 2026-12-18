@@ -52,7 +52,7 @@ function authPage(){
 function merchantSetupPage(){return `${heading('Lengkapi merchant','Akun Anda sudah aktif. Buat workspace merchant untuk mulai menggunakan AQUEST PAY.')}<div class="form-card"><form id="merchantForm"><div class="field"><label>Nama bisnis / merchant</label><input name="merchantName" required minlength="2" maxlength="120" placeholder="Nama bisnis Anda"></div><div class="field"><label>Slug merchant</label><input name="merchantSlug" id="setupSlug" required pattern="[a-z0-9][a-z0-9-]{1,58}[a-z0-9]" minlength="3" maxlength="60" placeholder="nama-bisnis"><small class="field-hint">Slug harus unik dan menggunakan huruf kecil, angka, atau tanda hubung.</small></div><button class="btn btn-dark" type="submit">Buat workspace merchant</button></form></div>`}
 const views={dashboard,transactions:transactionPage,customers:customersPage,checkout:checkoutPage,integration:integrationPage,branding:brandingPage,settings:settingsPage};
 function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
-function setBusy(value){appState.busy=value;document.querySelectorAll('form button[type="submit"]').forEach(b=>{b.disabled=value;b.textContent=value?'Memproses…':b.dataset.original||b.textContent})}
+function setBusy(value){appState.busy=value;document.querySelectorAll('form button[type="submit"]').forEach(b=>{if(!b.dataset.original)b.dataset.original=b.textContent;b.disabled=value;b.textContent=value?'Memproses…':b.dataset.original})}
 function render(){
   const page=document.getElementById('pageContent');
   if(!supabaseClient){page.innerHTML='<div class="notice">Konfigurasi Supabase belum tersedia. Periksa assets/js/config.js.</div>';return;}
@@ -143,7 +143,8 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='merchantForm'){e.preventDefault();handleMerchantSetup(e.target);}
 });
 document.addEventListener('input',e=>{
-  if(e.target.id==='merchantSlug'&&e.target.form?.elements.merchantName)e.target.value=slugify(e.target.form.elements.merchantName.value);
+  if(e.target.name==='merchantName'&&e.target.form?.elements.merchantSlug&&e.target.form.elements.merchantSlug.dataset.touched!=='true')e.target.form.elements.merchantSlug.value=slugify(e.target.value);
+  if(e.target.id==='merchantSlug')e.target.dataset.touched='true';
   if(e.target.id==='setupSlug')e.target.value=slugify(e.target.value);
 });
 async function initialize(){
