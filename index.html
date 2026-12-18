@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10131b" />
+  <meta name="description" content="AQUEST PAY — platform pembayaran multi-merchant dari AQUEST TECH." />
+  <title>AQUEST PAY — Payment Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="AQUEST PAY home">
+        <span class="brand-mark">A</span><span><strong>AQUEST <em>PAY</em></strong><small>BY AQUEST TECH</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <a href="#dashboard" data-route="dashboard" class="nav-link active"><span>▦</span> Overview</a>
+        <a href="#transactions" data-route="transactions" class="nav-link"><span>↔</span> Transaksi</a>
+        <a href="#customers" data-route="customers" class="nav-link"><span>♙</span> Pelanggan</a>
+        <a href="#checkout" data-route="checkout" class="nav-link"><span>▣</span> Checkout</a>
+        <a href="#integration" data-route="integration" class="nav-link"><span>⌘</span> Integrasi API</a>
+        <a href="#branding" data-route="branding" class="nav-link"><span>◈</span> White-label</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="environment"><span class="pulse"></span><span><b>Sandbox mode</b><small>Simulasi · Tidak ada dana nyata</small></span></div>
+        <a href="#settings" data-route="settings" class="nav-link"><span>⚙</span> Pengaturan</a>
+        <button class="profile-mini" id="profileButton"><span class="avatar">AT</span><span><b>AQUEST TECH</b><small>Merchant utama</small></span><span class="more">···</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions"><span class="sandbox-pill"><i></i> SANDBOX</span><button class="icon-button" aria-label="Notifikasi">♧</button><span class="avatar avatar-small">AT</span></div>
+      </header>
+      <section class="page-content" id="pageContent" aria-live="polite"></section>
+      <footer class="app-footer"><span>© 2026 AQUEST TECH</span><span>AQUEST PAY <b>·</b> Payment infrastructure</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
