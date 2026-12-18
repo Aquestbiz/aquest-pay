@@ -8,3 +8,7 @@
 button:disabled{opacity:.65;cursor:wait;transform:none!important}
 #sidebar[style*="display: none"]{display:none!important}
 @media(max-width:700px){.login-layout{min-height:calc(100vh - 110px)}.login-card{width:100%}}
+
+.app-shell.auth-mode .main-area{margin-left:0}
+.app-shell.auth-mode .topbar{padding-left:35px}
+@media(max-width:700px){.app-shell.auth-mode .topbar{padding-left:15px}}
