@@ -95,7 +95,7 @@ async function handleRegister(form){
   try{
     const {data,error}=await supabaseClient.auth.signUp({
       email:fd.get('email'),password:fd.get('password'),
-      options:{data:{display_name:String(fd.get('merchantName')).trim()},emailRedirectTo:window.location.origin}
+      options:{data:{display_name:String(fd.get('merchantName')).trim()},emailRedirectTo:CONFIG.siteUrl || new URL('./', window.location.href).href}
     });
     if(error)throw error;
     if(data.session&&data.user){
