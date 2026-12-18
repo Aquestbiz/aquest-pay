@@ -1,39 +1,52 @@
-# AQUEST PAY — Stage 1 Foundation
+# AQUEST PAY
 
-Standalone local UI prototype for the AQUEST PAY white-label, multi-merchant payment platform.
+White-label, multi-merchant payment platform foundation by AQUEST TECH.
 
-## Status
-- Stage: 1 — Foundation & UI
-- Design: Hybrid (premium dark navigation, light workspace, clean checkout)
-- Merchant registration target: automatic sandbox onboarding
-- Payment processing: not connected
-- Authentication: UI mock only
-- Database/API: not connected
-- Deployment: intentionally not performed
+## Current stage
+- Stage 1: Hybrid UI foundation.
+- Stage 2: Supabase Auth client integration, merchant onboarding, merchant-scoped dashboard and transaction reads.
+- Database: Supabase PostgreSQL in Singapore.
+- Payment processing: not connected.
+- Deployment: intentionally not performed.
+
+## Supabase client configuration
+The browser client configuration is in `assets/js/config.js` and contains only:
+- Supabase project URL.
+- Supabase publishable key.
+
+Publishable keys are intended for browser use. Never add a Supabase `service_role` or secret key to this repository or any frontend bundle.
+
+## Authentication setup
+In Supabase Dashboard, open **Authentication → URL Configuration** and configure:
+- Site URL to the app's actual canonical URL.
+- Redirect URLs for each environment you will use, such as the local development URL and the exact GitHub Pages URL.
+
+Email confirmation settings are controlled by Supabase Auth. When confirmation is enabled, a new user must confirm their email and then sign in. The first successful sign-in will prompt the user to create a merchant workspace.
+
+## Database tables
+- `profiles`
+- `merchants`
+- `merchant_memberships`
+- `payment_transactions`
+- `merchant_api_keys`
+
+Row Level Security is enabled on all five public tables. Merchant access is scoped through membership policies. Merchant creation currently uses a restricted authenticated RPC that creates the merchant and its initial owner membership atomically. Supabase's security linter flags the public `SECURITY DEFINER` RPC for review; this is an intentional, narrowly scoped onboarding function with an `auth.uid()` check, fixed empty search path, and execution revoked from PUBLIC/anon. Reassess it before production and preferably move privileged onboarding behind a trusted server/Edge Function.
 
 ## Run locally
-No build tools or package installation are required. Open `index.html` in a browser, or serve this directory with any static file server.
+Open `index.html` through a local static server. A modern browser and network access to the Supabase SDK CDN are required.
 
-## Prototype pages
-- `#dashboard` — merchant overview
-- `#transactions` — simulated transaction list
-- `#customers` — customer placeholder
-- `#checkout` — non-functional checkout preview
-- `#integration` — draft API developer view
-- `#branding` — local white-label preview
-- `#settings` — workspace configuration status
-- `#login` — authentication UI mock
+## Current functionality
+- Email/password registration and login through Supabase Auth.
+- Session persistence and logout.
+- Automatic merchant workspace creation after registration (or after first login when email confirmation is enabled).
+- Merchant membership lookup and tenant-scoped transaction reads.
+- Dashboard statistics derived from database transaction rows.
 
-## Important safety notes
-All amounts, charts, transaction records, API credentials, and payment interactions are demo data. The QR placeholder is not payable. No funds are accepted or moved. Do not use this prototype for real payment collection.
+## Not yet available
+- Payment provider integration or real QRIS/VA/e-wallet processing.
+- Invoice creation API, signed webhooks, idempotent payment processing, immutable double-entry ledger.
+- Merchant API key issuance/rotation and server-side secret storage.
+- Customer module, production white-label persistence, domain verification.
+- Admin operations, audit log, fraud/risk controls, compliance review and production deployment.
 
-## Planned next stages
-1. Authentication and merchant onboarding backend.
-2. PostgreSQL schema and tenant isolation.
-3. Invoice/payment core, immutable double-entry ledger, idempotency, signed webhook verification, audit log.
-4. Integration with appropriately licensed payment service providers, initially in provider sandbox.
-5. White-label domain verification and merchant branding persistence.
-6. Security, compliance, operational readiness, and production review.
-
-## Repository
-`aquest-pay`
+**Do not use this project to collect real payments yet.** All payment flows remain disabled until a licensed payment service provider and secure server-side processing are integrated.
